@@ -95,5 +95,16 @@ namespace DartsWPF
             var t = await client.DeleteAsync(url + $"/{player.id}");
             load();
         }
+
+        private void wb_modositasa(object sender, RoutedEventArgs e)
+        {
+            Darts player = dgrid.SelectedItem as Darts;
+            if (player != null)
+            {
+                player.world_ch_won = int.Parse(wbgyoz.Text);
+                var t = client.PutAsJsonAsync(url + $"/{player.id}", player);
+                load();
+            }
+        }
     }
 }
