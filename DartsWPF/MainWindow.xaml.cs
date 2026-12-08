@@ -72,7 +72,14 @@ namespace DartsWPF
 
         private void valtoz(object sender, SelectionChangedEventArgs e)
         {
-            kep.Source = new BitmapImage(new Uri(darts[dgrid.SelectedIndex].image_url));
+            if (dgrid.SelectedItem is Darts kivalasztott)
+            {
+                kep.Source = new BitmapImage(new Uri(kivalasztott.image_url));
+            }
+            else
+            {
+                kep.Source = null;
+            }
         }
 
         private void hozzaadas_sajatmagam(object sender, RoutedEventArgs e)
@@ -82,6 +89,11 @@ namespace DartsWPF
             load();
         }
 
-        
+        private async void torles(object sender, RoutedEventArgs e)
+        {
+            Darts player = dgrid.SelectedItem as Darts;
+            var t = await client.DeleteAsync(url + $"/{player.id}");
+            load();
+        }
     }
 }
