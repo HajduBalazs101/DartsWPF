@@ -46,13 +46,23 @@ namespace DartsWPF
         {
             InitializeComponent();   
         }
+        private async void load()
+        {
+            try
+            {
+                darts = await client.GetFromJsonAsync<List<Darts>>(url);
+                dgrid.ItemsSource = darts;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
 
         private void betoltes(object sender, RoutedEventArgs e)
         {
             try {
-                var jatekosok = client.GetFromJsonAsync<List<Darts>>(url).Result;
-                darts = jatekosok;
-                dgrid.ItemsSource = darts;
+                load();
             }
             catch(Exception ex)
             {
@@ -64,5 +74,14 @@ namespace DartsWPF
         {
             kep.Source = new BitmapImage(new Uri(darts[dgrid.SelectedIndex].image_url));
         }
+
+        private void hozzaadas_sajatmagam(object sender, RoutedEventArgs e)
+        {
+            Darts player = new Darts(-1, "Hajdu Balázs", "2007-04-20", 9999999, "https://hu.wikipedia.org/wiki/Wikip%C3%A9dia", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2WV1EOPTi2ZJcUOZtrM7fg136LSwtqap69pc_nYRSPEtfO54RBJaXVM-M&s=10");
+            client.PostAsJsonAsync(url, player);
+            load();
+        }
+
+        
     }
 }
