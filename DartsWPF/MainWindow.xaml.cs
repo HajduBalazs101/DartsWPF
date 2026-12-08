@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,6 +17,7 @@ namespace DartsWPF
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    /// 
     public class Darts
     {
         public int id { get; set; }
@@ -36,6 +38,7 @@ namespace DartsWPF
     }
     public partial class MainWindow : Window
     {
+        HttpClient client = new HttpClient();
         List<Darts> darts = new List<Darts>();
 
         private readonly string url = "http://darts.sulla.hu/darts";
@@ -46,14 +49,9 @@ namespace DartsWPF
 
         private void betoltes(object sender, RoutedEventArgs e)
         {
-            HttpClient client = new HttpClient();
-            var response = client.GetAsync(url).Result;
-            if(response.IsSuccessStatusCode)
-            {
-                var json = response.Content.ReadAsStringAsync().Result;
-                darts = System.Text.Json.JsonSerializer.Deserialize<List<Darts>>(json);
-                dgrid.ItemsSource = darts;
-            }
+            var jatekosok = client.GetFromJsonAsync<List<Darts>>(url).Result;
+            darts = jatekosok;
+            dgrid.ItemsSource = darts;
 
         }
     }
