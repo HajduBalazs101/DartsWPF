@@ -52,7 +52,7 @@ namespace DartsWPF
             {
                 var json = response.Content.ReadAsStringAsync().Result;
                 darts = System.Text.Json.JsonSerializer.Deserialize<List<Darts>>(json);
-                dgrid.ItemsSource =darts;
+                dgrid.ItemsSource = darts;
             }
 
         }
