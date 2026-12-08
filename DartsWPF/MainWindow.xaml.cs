@@ -49,10 +49,20 @@ namespace DartsWPF
 
         private void betoltes(object sender, RoutedEventArgs e)
         {
-            var jatekosok = client.GetFromJsonAsync<List<Darts>>(url).Result;
-            darts = jatekosok;
-            dgrid.ItemsSource = darts;
+            try {
+                var jatekosok = client.GetFromJsonAsync<List<Darts>>(url).Result;
+                darts = jatekosok;
+                dgrid.ItemsSource = darts;
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
 
+        private void valtoz(object sender, SelectionChangedEventArgs e)
+        {
+            kep.Source = new BitmapImage(new Uri(darts[dgrid.SelectedIndex].image_url));
         }
     }
 }

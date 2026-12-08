@@ -8,13 +8,13 @@
         Title="Darts játékosok" Height="450" Width="1200">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="220" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
-            <Image x:Name="kep" Height="200" Width="200"/>
+            <Image x:Name="kep" Height="200" Width="200" Margin="10"/>
             <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes"/>
         </StackPanel>
-        <DataGrid x:Name="dgrid" Grid.Column="1"/>
+        <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10" SelectionChanged="valtoz"/>
     </Grid>
 </Window>
